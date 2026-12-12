@@ -26,7 +26,8 @@ jobs:
       statuses: write
       pull-requests: write
 
-    uses: ./.github/workflows/reusable-super-linter.yaml
+    # actionlint does not yet understand zizmor's suggested '$/' syntax and rejects it
+    uses: ./.github/workflows/reusable-super-linter.yaml # zizmor: ignore[self-repository]
     with:
       devops-only: true
 
