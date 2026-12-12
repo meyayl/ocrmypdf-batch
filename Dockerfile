@@ -46,6 +46,14 @@ ARG APT_VERSION="2.8.4ubuntu0.1"
 ARG LIBPCRE2_VERSION="10.42-4ubuntu2.2"
 # renovate: datasource=repology depName=ubuntu_24_04/brotli versioning=deb
 ARG LIBBROTLI1_VERSION="1.1.0-2ubuntu0.1"
+# renovate: datasource=repology depName=ubuntu_24_04/glibc versioning=deb
+ARG GLIBC_VERSION="2.39-0ubuntu8.13"
+# renovate: datasource=repology depName=ubuntu_24_04/tar versioning=deb
+ARG TAR_VERSION="1.35+dfsg-3ubuntu0.5"
+# renovate: datasource=repology depName=ubuntu_24_04/util-linux versioning=deb
+ARG UTIL_LINUX_VERSION="2.39.3-9ubuntu6.7"
+# renovate: datasource=repology depName=ubuntu_24_04/libzstd versioning=deb
+ARG LIBZSTD1_VERSION="1.5.5+dfsg2-2ubuntu0.1"
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
@@ -71,10 +79,15 @@ RUN apt-get update \
         apt=${APT_VERSION} libapt-pkg6.0t64=${APT_VERSION} \
         libpcre2-8-0=${LIBPCRE2_VERSION} \
         libbrotli1=${LIBBROTLI1_VERSION} \
+        libc6=${GLIBC_VERSION} libc-bin=${GLIBC_VERSION} \
+        tar=${TAR_VERSION} \
+        util-linux=${UTIL_LINUX_VERSION} mount=${UTIL_LINUX_VERSION} bsdutils=1:${UTIL_LINUX_VERSION} \
+        libuuid1=${UTIL_LINUX_VERSION} libblkid1=${UTIL_LINUX_VERSION} libmount1=${UTIL_LINUX_VERSION} libsmartcols1=${UTIL_LINUX_VERSION} \
+        libzstd1=${LIBZSTD1_VERSION} \
     && rm -rf /var/lib/apt/lists/* /tmp/*
 
 RUN python3 -m venv /app \
-    && /app/bin/python3 -m pip install --upgrade pip \
+    && /app/bin/python3 -m pip install --upgrade pip "setuptools>=84.1.0" \
     && /app/bin/pip install "ocrmypdf==${OCRMYPDF_VERSION}" \
     && rm -rf /tmp/* \
     && chmod -R a+rX /app
