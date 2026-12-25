@@ -47,7 +47,7 @@ ARG LIBPCRE2_VERSION="10.42-4ubuntu2.2"
 # renovate: datasource=repology depName=ubuntu_24_04/brotli versioning=deb
 ARG LIBBROTLI1_VERSION="1.1.0-2ubuntu0.1"
 # renovate: datasource=repology depName=ubuntu_24_04/glibc versioning=deb
-ARG GLIBC_VERSION="2.39-0ubuntu8.13"
+ARG GLIBC_VERSION="2.39-0ubuntu8.14"
 # renovate: datasource=repology depName=ubuntu_24_04/tar versioning=deb
 ARG TAR_VERSION="1.35+dfsg-3ubuntu0.5"
 # renovate: datasource=repology depName=ubuntu_24_04/util-linux versioning=deb
